@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101313" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="description" content="What is a postmortem (post-incident review)? Definition, blameless principles, when to write one, postmortem vs RCA vs incident report, and a copy-paste review checklist." />
+    <link rel="canonical" href="https://solvestack-ai.app/what-is-a-postmortem/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SolveStack" />
+    <meta property="og:url" content="https://solvestack-ai.app/what-is-a-postmortem/" />
+    <meta property="og:title" content="What Is a Postmortem? Blameless Post-Incident Reviews Explained" />
+    <meta property="og:description" content="Plain-language guide to IT incident postmortems: what they contain, how blameless reviews work, and how they differ from root cause analysis." />
+    <meta property="og:image" content="https://solvestack-ai.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Is a Postmortem? Blameless Reviews Explained" />
+    <meta name="twitter:description" content="What a postmortem is, when to run one, postmortem vs RCA, and a copy-paste review checklist." />
+    <meta name="twitter:image" content="https://solvestack-ai.app/og-image.png" />
+    <link rel="stylesheet" href="/incident-response-plan-template/template.css" />
+    <title>What Is a Postmortem (Post-Incident Review)? | SolveStack</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "What Is a Postmortem? Blameless Post-Incident Reviews Explained",
+        "description": "A practical guide to IT postmortems (post-incident reviews): definition, when to trigger one, blameless principles, postmortem vs RCA vs incident report, and a review checklist.",
+        "url": "https://solvestack-ai.app/what-is-a-postmortem/",
+        "author": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "publisher": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "about": ["what is a postmortem", "post-incident review", "blameless postmortem", "postmortem vs root cause analysis"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a postmortem in IT and software operations?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A postmortem (also called a post-incident review or PIR) is a written record and team review held after an incident is resolved. It documents what happened, what impact occurred, why the system allowed the failure, and which owned actions will prevent or reduce a repeat." }
+          },
+          {
+            "@type": "Question",
+            "name": "What does blameless postmortem mean?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A blameless postmortem assumes people acted reasonably with the information, tools, and pressure they had at the time. Instead of blaming an individual for running a command, it examines the missing guardrails, unclear runbooks, or blind spots in monitoring that made the mistake possible." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a postmortem and a root cause analysis?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A root cause analysis (RCA) is the investigative work that traces a failure back to its underlying causes. A postmortem is the broader review document that combines the RCA with customer impact, detection gaps, response lessons, and tracked follow-up actions." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which incidents should trigger a postmortem?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Always write a postmortem for SEV-0 and SEV-1 incidents, any data loss or security event, and any near-miss that would have caused a major outage if not caught by luck. SEV-2 incidents generally warrant a lighter review." }
+          },
+          {
+            "@type": "Question",
+            "name": "How soon after an incident should a postmortem happen?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Draft the factual timeline within 24 to 48 hours while logs, alerts, and chat threads are still fresh, and hold the review meeting within one week so follow-up actions enter normal planning before urgency fades." }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SolveStack",
+            "item": "https://solvestack-ai.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Templates & Guides",
+            "item": "https://solvestack-ai.app/templates/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "What Is a Postmortem?",
+            "item": "https://solvestack-ai.app/what-is-a-postmortem/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
+      <nav aria-label="Guide navigation"><a href="#meaning">Meaning</a><a href="#compare">Comparisons</a><a href="#checklist">Checklist</a><a href="/postmortem-template/">Template</a><a class="launch" href="/">Open SolveStack</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="chapter">FIELD GUIDE / POST-INCIDENT REVIEWS</div>
+        <nav aria-label="Breadcrumb"><p class="overline"><a href="/">SOLVESTACK</a> / <a href="/templates/">TEMPLATES &amp; GUIDES</a> / <span aria-current="page">WHAT IS A POSTMORTEM?</span></p></nav>
+        <p class="overline">RESTORE FIRST → LEARN WITHOUT BLAME → FIX THE SYSTEM</p>
+        <h1>What Is a <em>Postmortem</em>?</h1>
+        <p class="intro">A postmortem — often called a post-incident review (PIR) — is the structured review a team runs after an incident is resolved to understand what happened, why existing safeguards missed it, and what changes will stop the same failure from recurring. Ready to write one? Jump straight to our <a href="/postmortem-template/">blameless postmortem template</a>, or pair it with the <a href="/rca-template/">root cause analysis template</a> and your <a href="/incident-response-plan-template/">incident response plan template</a>.</p>
+        <div class="hero-actions"><a class="primary" href="/postmortem-template/">Use postmortem template</a><a class="secondary" href="#checklist">Review checklist</a></div>
+        <aside><strong>Local-first boundary</strong><span>SolveStack captures your live timeline, hypotheses, and evidence locally in IndexedDB so you are not reconstructing a postmortem from memory days later.</span></aside>
+      </section>
+
+      <section class="template" id="meaning" aria-labelledby="meaning-title">
+        <div class="section-label"><span>01</span><div><p>HOW IT WORKS</p><h2 id="meaning-title">Four habits that make a postmortem useful.</h2></div></div>
+        <div class="step-list">
+          <article><span class="number">HABIT 01</span><div><h3>Focus on system conditions, not personal blame</h3><p>If an engineer ran a destructive command in production, asking "who ran it?" ends the inquiry. Asking "why did production accept that command without a confirmation guardrail or dry run?" produces a fix that protects everyone.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Instead of "operator forgot to renew TLS cert," record "certificate renewal relied on a manual calendar reminder with no automated expiry alert." Not a real incident.</span></div></article>
+          <article><span class="number">HABIT 02</span><div><h3>Build from the timestamped timeline</h3><p>Memory compresses and edits stressful events. Anchor every claim in the postmortem to timestamps from alerts, command outputs, deploy logs, and status updates captured during the response.</p></div></article>
+          <article><span class="number">HABIT 03</span><div><h3>Separate detection, containment, and cause</h3><p>A thorough review asks three questions: why did it break, why did it take as long as it did to notice, and why did recovery take as long as it did? Often the fastest win is improving detection or rollback rather than rewriting a subsystem.</p></div></article>
+          <article><span class="number">HABIT 04</span><div><h3>Assign owners, dates, and verification checks</h3><p>A postmortem whose action items sit in a document with no owner or due date is an archive, not prevention. Move follow-ups into your normal tracker or a <a href="/corrective-action-plan-template/">corrective action plan template</a>, and verify that each fix held.</p></div></article>
+        </div>
+      </section>
+
+      <section class="template" id="compare" aria-labelledby="compare-title">
+        <div class="section-label"><span>02</span><div><p>WHICH DOCUMENT</p><h2 id="compare-title">Postmortem vs RCA vs incident report.</h2></div></div>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>Three post-incident documents and how they fit together.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">When it is written</th>
+                <th scope="col">Primary purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="/incident-report-template/">Incident report</a></th>
+                <td>During and immediately after recovery.</td>
+                <td>Record the factual summary, impact, timeline, and immediate fix for stakeholders.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/rca-template/">Root cause analysis (RCA)</a></th>
+                <td>After service is stable.</td>
+                <td>Trace the causal chain (for example with <a href="/5-whys-template/">5 Whys</a>) to confirm why the failure happened.</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="/postmortem-template/">Postmortem (PIR)</a></th>
+                <td>Within 24 to 72 hours of closure.</td>
+                <td>Synthesize impact, timeline, detection gaps, RCA findings, and owned preventive actions.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="copyblock" id="checklist">
+          <p>COPY-PASTE VERSION — BLAMELESS POSTMORTEM REVIEW CHECKLIST</p>
+          <pre>POST-INCIDENT REVIEW (POSTMORTEM) CHECKLIST
+===========================================
+Before the review meeting (within 48 hours):
+  [ ] Confirm severity and impact numbers from logs (not estimates).
+  [ ] Assemble the UTC timeline from alerts, chat, and deploy history.
+  [ ] Draft contributing factors and root cause without blaming individuals.
+  [ ] Share the draft 24 hours ahead so attendees read before discussing.
+
+During the 45-minute review:
+  [ ] Walk the timeline: what worked well, what slowed detection or recovery?
+  [ ] Agree on the confirmed root cause (or mark it explicitly unconfirmed).
+  [ ] Convert each gap into a concrete action with one owner and one due date.
+  [ ] Record any gaps exposed in the incident response plan itself.
+
+After the review:
+  [ ] Enter action items into the team's normal work tracker.
+  [ ] Update runbooks, alerts, and the incident response plan.
+  [ ] Schedule a follow-up check to confirm each corrective action held.</pre>
+        </div>
+      </section>
+
+      <section class="faq" id="faqs" aria-labelledby="faqs-title">
+        <div class="section-label"><span>03</span><div><p>QUESTIONS</p><h2 id="faqs-title">Postmortems, answered briefly.</h2></div></div>
+        <div class="faq-list">
+          <article><h3>What is a postmortem in IT and software operations?</h3><p>A postmortem (also called a post-incident review or PIR) is a written record and team review held after an incident is resolved. It documents what happened, what impact occurred, why the system allowed the failure, and which owned actions will prevent or reduce a repeat.</p></article>
+          <article><h3>What does blameless postmortem mean?</h3><p>A blameless postmortem assumes people acted reasonably with the information, tools, and pressure they had at the time. Instead of blaming an individual for running a command, it examines the missing guardrails, unclear runbooks, or blind spots in monitoring that made the mistake possible.</p></article>
+          <article><h3>What is the difference between a postmortem and a root cause analysis?</h3><p>A root cause analysis (RCA) is the investigative work that traces a failure back to its underlying causes. A postmortem is the broader review document that combines the RCA with customer impact, detection gaps, response lessons, and tracked follow-up actions.</p></article>
+          <article><h3>Which incidents should trigger a postmortem?</h3><p>Always write a postmortem for SEV-0 and SEV-1 incidents, any data loss or security event, and any near-miss that would have caused a major outage if not caught by luck. SEV-2 incidents generally warrant a lighter review.</p></article>
+          <article><h3>How soon after an incident should a postmortem happen?</h3><p>Draft the factual timeline within 24 to 48 hours while logs, alerts, and chat threads are still fresh, and hold the review meeting within one week so follow-up actions enter normal planning before urgency fades.</p></article>
+        </div>
+      </section>
+
+      <section class="related" aria-labelledby="related-title">
+        <div class="section-label"><span>04</span><div><p>KEEP GOING</p><h2 id="related-title">Templates and guides for the full incident loop.</h2></div></div>
+        <div class="related-cards">
+          <a href="/postmortem-template/"><b>TEMPLATE</b><span>Blameless postmortem template</span><p>Copy-ready post-incident review template with a worked IT example.</p></a>
+          <a href="/rca-template/"><b>ANALYSIS</b><span>Root cause analysis template</span><p>Problem statement, timeline, 5 whys, contributing factors, and follow-ups.</p></a>
+          <a href="/incident-response-plan-template/"><b>THE PLAN</b><span>Incident response plan template</span><p>Feed postmortem lessons back into your standing roles, severities, and escalation rules.</p></a>
+          <a href="/incident-severity-levels/"><b>SEVERITY</b><span>Incident severity levels (SEV-0 to SEV-5)</span><p>Plain-language severity tests and which tiers trigger a mandatory postmortem.</p></a>
+          <a href="/what-is-an-incident/"><b>FOUNDATIONS</b><span>What is an IT incident?</span><p>Define what counts as an incident versus an alert, event, or problem.</p></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>SolveStack</span><p>Capture locally. Export deliberately. Reuse responsibly.</p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">Back to the application</a></nav></footer>
+  </body>
+</html>

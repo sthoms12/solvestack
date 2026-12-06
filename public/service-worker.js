@@ -1,4 +1,4 @@
-const CACHE = "solvestack-v14";
+const CACHE = "solvestack-v15";
 
 // Every page and static file precached on install, so the whole site works
 // offline on a first visit — not only after a page was visited once.
@@ -33,6 +33,10 @@ const PRECACHE_URLS = [
   "/incident-response-plan-template/",
   "/incident-response-plan-template/template.css",
   "/postmortem-template/",
+  "/what-is-an-incident/",
+  "/incident-severity-levels/",
+  "/severity-vs-priority/",
+  "/what-is-a-postmortem/",
   "/vpn-outage-template/",
   "/vpn-outage-template/template.css",
   "/sign-in-failure-template/",

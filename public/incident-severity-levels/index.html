@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101313" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="description" content="Incident severity levels explained (SEV-0 to SEV-5): plain-language tests for SEV-1 through SEV-5, response expectations, update cadence, examples, and a copy-paste matrix." />
+    <link rel="canonical" href="https://solvestack-ai.app/incident-severity-levels/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SolveStack" />
+    <meta property="og:url" content="https://solvestack-ai.app/incident-severity-levels/" />
+    <meta property="og:title" content="Incident Severity Levels (SEV-0 to SEV-5): Definitions &amp; Matrix" />
+    <meta property="og:description" content="Plain-language definitions for SEV-0, SEV-1, SEV-2, SEV-3, SEV-4, and SEV-5 with response targets, update cadence, and a copyable severity matrix." />
+    <meta property="og:image" content="https://solvestack-ai.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Incident Severity Levels (SEV-0 to SEV-5): Definitions &amp; Matrix" />
+    <meta name="twitter:description" content="Plain-language SEV-0 through SEV-5 definitions, examples, response cadence, and a copy-paste matrix." />
+    <meta name="twitter:image" content="https://solvestack-ai.app/og-image.png" />
+    <link rel="stylesheet" href="/incident-response-plan-template/template.css" />
+    <title>Incident Severity Levels (SEV-0 to SEV-5) Explained | SolveStack</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Incident Severity Levels (SEV-0 to SEV-5): Definitions and Matrix",
+        "description": "Plain-language definitions for incident severity levels SEV-0 through SEV-5, including impact tests, response expectations, update cadence, illustrative examples, and a copyable matrix.",
+        "url": "https://solvestack-ai.app/incident-severity-levels/",
+        "author": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "publisher": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "about": ["incident severity levels", "sev1", "sev 1", "sev levels", "severity matrix", "incident response"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a SEV-1 incident?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A SEV-1 incident is a critical outage or severe degradation of a core production service affecting a broad set of customers or stopping essential business operations, with no practical workaround. It triggers immediate on-call paging, a dedicated incident lead, and frequent status updates until service is restored." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many severity levels should an IT team use?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Most IT and engineering teams work best with four levels (SEV-1 through SEV-4). Larger organizations sometimes reserve SEV-0 for catastrophic company-wide or security emergencies and SEV-5 for trivial cosmetic issues, but fewer levels with crisp tests beat a long ladder nobody remembers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can incident severity change while an incident is open?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Initial severity is a working estimate based on early evidence. Escalate severity if blast radius grows or a workaround fails, and downgrade it once customer impact is contained and only cleanup remains." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who can declare a SEV-1 or SEV-2 incident?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Anyone on the team who sees evidence matching the severity test should be able to declare the incident without waiting for management approval. The incident lead can confirm or adjust the level once triage begins." }
+          },
+          {
+            "@type": "Question",
+            "name": "How are severity levels different from priority levels?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Severity measures how badly a system or user group is impacted right now. Priority measures the order in which the team should work on it given business timing. A high-severity outage in a retired staging environment can be low priority, while a minor bug blocking a scheduled product launch can be high priority." }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SolveStack",
+            "item": "https://solvestack-ai.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Templates & Guides",
+            "item": "https://solvestack-ai.app/templates/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Incident Severity Levels",
+            "item": "https://solvestack-ai.app/incident-severity-levels/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
+      <nav aria-label="Guide navigation"><a href="#matrix">Matrix</a><a href="#levels">SEV-0 to SEV-5</a><a href="#copy-matrix">Template</a><a href="/severity-vs-priority/">Sev vs Priority</a><a class="launch" href="/">Open SolveStack</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="chapter">FIELD GUIDE / INCIDENT SEVERITY</div>
+        <nav aria-label="Breadcrumb"><p class="overline"><a href="/">SOLVESTACK</a> / <a href="/templates/">TEMPLATES &amp; GUIDES</a> / <span aria-current="page">INCIDENT SEVERITY LEVELS</span></p></nav>
+        <p class="overline">TEST IN PLAIN LANGUAGE → START THE RIGHT RESPONSE</p>
+        <h1>Incident <em>Severity</em> Levels (SEV-0 to SEV-5)</h1>
+        <p class="intro">Incident severity levels are a short ladder of impact tests that tell an on-call responder how urgent a failure is, who to page, and how often to post updates. A good severity level is a sentence a tired engineer can check at 3 a.m. — not a vague adjective. Drop the matrix below directly into your <a href="/incident-response-plan-template/">incident response plan template</a>, and see <a href="/severity-vs-priority/">severity vs priority</a> when technical impact and business urgency diverge.</p>
+        <div class="hero-actions"><a class="primary" href="#copy-matrix">Copy severity matrix</a><a class="secondary" href="/incident-response-plan-template/">Incident response plan</a></div>
+        <aside><strong>Local-first boundary</strong><span>Copy the severity matrix straight into your wiki or runbook. SolveStack records live incidents and declared severities locally in IndexedDB — no account, no cloud.</span></aside>
+      </section>
+
+      <section class="template" id="matrix" aria-labelledby="matrix-title">
+        <div class="section-label"><span>01</span><div><p>AT A GLANCE</p><h2 id="matrix-title">The SEV-0 through SEV-5 ladder.</h2></div></div>
+        <p class="lede">Most teams only need SEV-1 through SEV-4 in daily operations. SEV-0 is included for organizations that separate catastrophic all-hands emergencies from standard critical outages, and SEV-5 covers trivial defects that do not warrant incident response.</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>Severity ladder: impact test, response expectation, update cadence, and review trigger.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Level</th>
+                <th scope="col">Plain-language test</th>
+                <th scope="col">Response &amp; cadence</th>
+                <th scope="col">Postmortem?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">SEV-0 (Catastrophic)</th>
+                <td>Total platform outage, active data loss, or confirmed security breach across core systems.</td>
+                <td>Immediate all-hands paging; executive &amp; legal notified; updates every 15 minutes.</td>
+                <td>Mandatory</td>
+              </tr>
+              <tr>
+                <th scope="row">SEV-1 (Critical)</th>
+                <td>Core customer-facing service is down or severely broken with no workaround.</td>
+                <td>Page on-call immediately; incident lead, comms, and scribe assigned; updates every 15 to 30 minutes.</td>
+                <td>Mandatory</td>
+              </tr>
+              <tr>
+                <th scope="row">SEV-2 (Major)</th>
+                <td>Significant feature degraded, partial user impact, or all staff blocked from internal tools.</td>
+                <td>Page primary on-call; incident lead and comms assigned; updates every 30 to 60 minutes.</td>
+                <td>Recommended</td>
+              </tr>
+              <tr>
+                <th scope="row">SEV-3 (Moderate)</th>
+                <td>Minor service impact, non-critical feature broken, or a reliable workaround is in place.</td>
+                <td>Handled during business hours by the owning team; updates at handoff and resolution.</td>
+                <td>Optional</td>
+              </tr>
+              <tr>
+                <th scope="row">SEV-4 (Low)</th>
+                <td>Isolated issue, single-user fault, or degraded non-production system with no customer impact.</td>
+                <td>Tracked as a normal ticket; no paging or status-page updates.</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">SEV-5 (Cosmetic)</th>
+                <td>Trivial visual, copy, or logging annoyance with zero operational impact.</td>
+                <td>Logged in backlog; not run through the incident workflow.</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="template" id="levels" aria-labelledby="levels-title">
+        <div class="section-label"><span>02</span><div><p>EACH LEVEL IN DETAIL</p><h2 id="levels-title">What each severity looks like in practice.</h2></div></div>
+        <div class="step-list">
+          <article><span class="number">SEV-0</span><div><h3>Catastrophic — all-hands emergency</h3><p>Reserved for rare events that threaten the business as a whole: multi-region total outage, irreversible data corruption, or an active security compromise. Executive leadership and legal/compliance join the response immediately.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Ransomware encrypts primary file servers and backup targets across all offices, halting operations company-wide. Not a real incident.</span></div></article>
+          <article><span class="number">SEV-1</span><div><h3>Critical — core service down</h3><p>The primary service customers pay for or rely on is unavailable or returning errors at scale, with no workable bypass. Drop non-urgent work, assign the three core roles (incident lead, communications, scribe), and publish updates on a strict cadence.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Checkout payment API returns HTTP 500 for incoming orders after the primary database disk fills up. Not a real incident.</span></div></article>
+          <article><span class="number">SEV-2</span><div><h3>Major — degraded service or full internal lockout</h3><p>A secondary customer workflow is broken, a subset of customers is impacted, or internal staff are locked out of essential tools. Urgent enough to page on-call, but narrower than a complete platform outage.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Single sign-on fails for internal staff tools while customer-facing web services remain healthy. Not a real incident.</span></div></article>
+          <article><span class="number">SEV-3</span><div><h3>Moderate — limited impact or workaround available</h3><p>Users experience friction, a background job stalls, or a non-essential report fails, but core workflows continue or a documented workaround keeps people moving. Handle during normal working hours without waking on-call.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Nightly billing export fails to upload to the archive bucket, while live invoicing continues normally. Not a real incident.</span></div></article>
+          <article><span class="number">SEV-4</span><div><h3>Low — isolated or non-production fault</h3><p>Affects a single user, a single workstation, or a staging/test environment. Route through the normal service desk or engineering queue rather than declaring a formal incident.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>One remote employee cannot connect to the corporate VPN after a laptop OS update while all other VPN users connect normally. Not a real incident.</span></div></article>
+          <article><span class="number">SEV-5</span><div><h3>Cosmetic — no operational impact</h3><p>Minor UI misalignment, typo in an admin label, or noisy debug log line. Does not affect reliability or user tasks; file in the standard backlog.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>A column header wraps awkwardly on the internal admin inventory screen on narrow monitors. Not a real incident.</span></div></article>
+        </div>
+        <div class="copyblock" id="copy-matrix">
+          <p>COPY-PASTE VERSION — SEVERITY MATRIX (PLAIN TEXT)</p>
+          <pre>INCIDENT SEVERITY MATRIX
+========================
+SEV-0 — Catastrophic
+  Test: Total platform outage, active data loss, or confirmed security breach.
+  Response: Immediate all-hands paging + leadership/legal. Updates every 15 min.
+  Postmortem: Mandatory.
+
+SEV-1 — Critical
+  Test: Core customer-facing service down or unusable, no workaround.
+  Response: Page primary + secondary on-call immediately. Updates every 15-30 min.
+  Postmortem: Mandatory.
+
+SEV-2 — Major
+  Test: Major feature degraded, partial customer impact, or staff locked out of internal tools.
+  Response: Page primary on-call. Updates every 30-60 min.
+  Postmortem: Recommended.
+
+SEV-3 — Moderate
+  Test: Minor impact or reliable workaround exists; core service healthy.
+  Response: Owning team responds during business hours. Update at resolution.
+  Postmortem: Optional.
+
+SEV-4 — Low
+  Test: Isolated single-user issue or non-production fault.
+  Response: Standard support ticket; no paging.
+  Postmortem: No.
+
+SEV-5 — Cosmetic
+  Test: Trivial visual or copy issue; zero operational impact.
+  Response: Standard backlog item; not an incident.
+  Postmortem: No.</pre>
+        </div>
+      </section>
+
+      <section class="faq" id="faqs" aria-labelledby="faqs-title">
+        <div class="section-label"><span>03</span><div><p>QUESTIONS</p><h2 id="faqs-title">Severity levels, answered briefly.</h2></div></div>
+        <div class="faq-list">
+          <article><h3>What is a SEV-1 incident?</h3><p>A SEV-1 incident is a critical outage or severe degradation of a core production service affecting a broad set of customers or stopping essential business operations, with no practical workaround. It triggers immediate on-call paging, a dedicated incident lead, and frequent status updates until service is restored.</p></article>
+          <article><h3>How many severity levels should an IT team use?</h3><p>Most IT and engineering teams work best with four levels (SEV-1 through SEV-4). Larger organizations sometimes reserve SEV-0 for catastrophic company-wide or security emergencies and SEV-5 for trivial cosmetic issues, but fewer levels with crisp tests beat a long ladder nobody remembers.</p></article>
+          <article><h3>Can incident severity change while an incident is open?</h3><p>Yes. Initial severity is a working estimate based on early evidence. Escalate severity if blast radius grows or a workaround fails, and downgrade it once customer impact is contained and only cleanup remains.</p></article>
+          <article><h3>Who can declare a SEV-1 or SEV-2 incident?</h3><p>Anyone on the team who sees evidence matching the severity test should be able to declare the incident without waiting for management approval. The incident lead can confirm or adjust the level once triage begins.</p></article>
+          <article><h3>How are severity levels different from priority levels?</h3><p>Severity measures how badly a system or user group is impacted right now. Priority measures the order in which the team should work on it given business timing. A high-severity outage in a retired staging environment can be low priority, while a minor bug blocking a scheduled product launch can be high priority.</p></article>
+        </div>
+      </section>
+
+      <section class="related" aria-labelledby="related-title">
+        <div class="section-label"><span>04</span><div><p>KEEP GOING</p><h2 id="related-title">Put the severity ladder to work.</h2></div></div>
+        <div class="related-cards">
+          <a href="/incident-response-plan-template/"><b>THE PLAN</b><span>Incident response plan template</span><p>Pair these severity tiers with roles, escalation paths, and communication rules.</p></a>
+          <a href="/severity-vs-priority/"><b>TRIAGE</b><span>Severity vs priority</span><p>Understand when impact and fix urgency differ, with a 2x2 triage matrix.</p></a>
+          <a href="/what-is-an-incident/"><b>FOUNDATIONS</b><span>What is an IT incident?</span><p>Plain-language definition and how an incident differs from an alert or problem.</p></a>
+          <a href="/what-is-a-postmortem/"><b>REVIEW</b><span>What is a postmortem?</span><p>When a SEV-1 or SEV-2 triggers a blameless review and what it should contain.</p></a>
+          <a href="/rca-template/"><b>ANALYSIS</b><span>Root cause analysis template</span><p>Walk from symptom to confirmed cause with a timeline, 5 whys, and verified fixes.</p></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>SolveStack</span><p>Capture locally. Export deliberately. Reuse responsibly.</p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">Back to the application</a></nav></footer>
+  </body>
+</html>

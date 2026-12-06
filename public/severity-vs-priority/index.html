@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101313" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="description" content="Severity vs priority in incident management: clear definitions, incident priority levels (P1-P4), a 2x2 triage matrix with IT examples, and when to use one scale vs two." />
+    <link rel="canonical" href="https://solvestack-ai.app/severity-vs-priority/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SolveStack" />
+    <meta property="og:url" content="https://solvestack-ai.app/severity-vs-priority/" />
+    <meta property="og:title" content="Severity vs Priority in Incident Management: Differences &amp; Matrix" />
+    <meta property="og:description" content="Severity measures technical blast radius; priority measures fix urgency. Compare both scales with a 2x2 matrix and IT examples." />
+    <meta property="og:image" content="https://solvestack-ai.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Severity vs Priority in Incident Management" />
+    <meta name="twitter:description" content="How incident severity differs from priority, with P1-P4 definitions and a 2x2 triage matrix." />
+    <meta name="twitter:image" content="https://solvestack-ai.app/og-image.png" />
+    <link rel="stylesheet" href="/incident-response-plan-template/template.css" />
+    <title>Severity vs Priority in Incident Management | SolveStack</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Severity vs Priority in Incident Management: Key Differences and Triage Matrix",
+        "description": "How incident severity differs from incident priority, how P1 through P4 priority levels work, a 2x2 matrix with illustrative IT examples, and when teams should keep one scale.",
+        "url": "https://solvestack-ai.app/severity-vs-priority/",
+        "author": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "publisher": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "about": ["severity vs priority", "incident priority levels", "incident severity", "IT incident triage"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the main difference between severity and priority?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Severity describes how badly a system or user group is affected (technical impact and blast radius). Priority describes how urgently the team must fix it relative to other work (business timing and scheduling)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an incident be high severity but low priority?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. If a legacy reporting service completely crashes on a weekend when nobody uses it until the end of the quarter, technical severity is high (the service is completely down) while immediate fix priority is low." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an incident be low severity but high priority?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. A broken company logo, wrong pricing label, or typo on a launch-day signup page has minimal technical impact (low severity) but high business urgency (high priority) because it must be fixed before the announcement goes out." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who sets severity and who sets priority?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Engineers, IT responders, or QA typically assess severity based on observable system impact. Product owners, service desk leads, or incident leads set priority based on customer commitments, deadlines, and team capacity." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do small IT teams need both severity and priority scales?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Not always. During live outages, a single severity ladder (SEV-1 through SEV-4) is faster and causes less confusion. Separate priority (P1 through P4) becomes most useful when triaging backlogs, support queues, or multiple competing issues." }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SolveStack",
+            "item": "https://solvestack-ai.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Templates & Guides",
+            "item": "https://solvestack-ai.app/templates/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Severity vs Priority",
+            "item": "https://solvestack-ai.app/severity-vs-priority/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
+      <nav aria-label="Guide navigation"><a href="#difference">Difference</a><a href="#matrix">2x2 Matrix</a><a href="#triage-card">Triage Card</a><a href="/incident-severity-levels/">Severities</a><a class="launch" href="/">Open SolveStack</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="chapter">FIELD GUIDE / INCIDENT TRIAGE</div>
+        <nav aria-label="Breadcrumb"><p class="overline"><a href="/">SOLVESTACK</a> / <a href="/templates/">TEMPLATES &amp; GUIDES</a> / <span aria-current="page">SEVERITY VS PRIORITY</span></p></nav>
+        <p class="overline">IMPACT VS URGENCY → CLEANER TRIAGE</p>
+        <h1><em>Severity</em> vs Priority in Incident Management</h1>
+        <p class="intro">Severity measures how badly a system is broken. Priority measures how soon you need to fix it. They often move together during an outage, which is why teams confuse them — until a high-impact failure hits an unused system, or a tiny defect blocks a launch. Pair this guide with our <a href="/incident-severity-levels/">incident severity levels (SEV-0 to SEV-5)</a> and your <a href="/incident-response-plan-template/">incident response plan template</a>.</p>
+        <div class="hero-actions"><a class="primary" href="#matrix">See the 2x2 matrix</a><a class="secondary" href="/incident-severity-levels/">Severity levels</a></div>
+        <aside><strong>Local-first boundary</strong><span>Copy the triage matrix straight into your service desk or runbook. SolveStack stores live investigations locally in IndexedDB with no account and no cloud upload.</span></aside>
+      </section>
+
+      <section class="template" id="difference" aria-labelledby="diff-title">
+        <div class="section-label"><span>01</span><div><p>TWO DIFFERENT QUESTIONS</p><h2 id="diff-title">What each scale actually measures.</h2></div></div>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>Severity and priority answer two different operational questions.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Severity (SEV-1 to SEV-4)</th>
+                <th scope="col">Priority (P1 to P4)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Question it answers</th>
+                <td>How badly is the system or user base affected?</td>
+                <td>In what order should the team work on this?</td>
+              </tr>
+              <tr>
+                <th scope="row">Driven by</th>
+                <td>Technical blast radius, error rate, data risk, workaround availability.</td>
+                <td>Business deadlines, SLAs, customer commitments, team capacity.</td>
+              </tr>
+              <tr>
+                <th scope="row">Typical owner</th>
+                <td>On-call responder, engineer, or incident lead.</td>
+                <td>Incident lead, service desk manager, or product owner.</td>
+              </tr>
+              <tr>
+                <th scope="row">Changes when</th>
+                <td>Impact spreads, a workaround is found, or service recovers.</td>
+                <td>A higher-urgency issue arrives or a business deadline shifts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="template" id="matrix" aria-labelledby="matrix-title">
+        <div class="section-label"><span>02</span><div><p>THE 2X2 MATRIX</p><h2 id="matrix-title">Four combinations you see in real IT operations.</h2></div></div>
+        <p class="lede">Looking at all four quadrants makes the boundary obvious. Severity tells you the size of the fire; priority tells you whether to drop everything right now.</p>
+        <div class="step-list">
+          <article><span class="number">QUADRANT 01</span><div><h3>High severity + High priority (SEV-1 / P1)</h3><p>A core production system is down during active use with no workaround. Page on-call immediately, open the incident channel, and pause competing work until service is restored.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Corporate email relay stops delivering external mail at 10:00 on a Tuesday morning. Not a real incident.</span></div></article>
+          <article><span class="number">QUADRANT 02</span><div><h3>High severity + Low priority (SEV-2 / P3)</h3><p>A system is completely broken, so technical severity is high, but nobody depends on it right now. Do not wake engineers at 2 a.m.; schedule the fix for the next working window before it is needed.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>The quarterly tax-export batch server crashes on Saturday night, three weeks before the next quarterly filing run. Not a real incident.</span></div></article>
+          <article><span class="number">QUADRANT 03</span><div><h3>Low severity + High priority (SEV-4 / P1)</h3><p>Technical impact is tiny and systems are healthy, but business timing makes the fix urgent. Handle fast without declaring a full outage or waking unrelated infrastructure teams.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>An expired promotional redirect link on the main landing page breaks right before a scheduled press release. Not a real incident.</span></div></article>
+          <article><span class="number">QUADRANT 04</span><div><h3>Low severity + Low priority (SEV-4 / P4)</h3><p>Minimal technical impact and no urgent deadline. Log it in the normal ticket backlog and fix it during routine maintenance.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>A minor formatting glitch appears in an internal weekly digest email read only by the ops team. Not a real incident.</span></div></article>
+        </div>
+        <div class="copyblock" id="triage-card">
+          <p>COPY-PASTE VERSION — SEVERITY VS PRIORITY TRIAGE CARD</p>
+          <pre>SEVERITY VS PRIORITY — QUICK TRIAGE CARD
+========================================
+1. Set SEVERITY first (technical impact):
+   - SEV-1: Core service down, no workaround.
+   - SEV-2: Major degradation or internal tool lockout.
+   - SEV-3: Minor impact or reliable workaround exists.
+   - SEV-4: Isolated user or non-production issue.
+
+2. Set PRIORITY second (fix order):
+   - P1 (Immediate): Drop current work and fix now.
+   - P2 (Urgent): Fix today / next active shift.
+   - P3 (Normal): Schedule in current sprint or weekly queue.
+   - P4 (Low): Backlog when capacity allows.
+
+Rule of thumb:
+  During a live outage, use Severity to trigger paging and updates.
+  In a ticket queue or backlog, use Priority to decide what gets worked next.</pre>
+        </div>
+      </section>
+
+      <section class="faq" id="faqs" aria-labelledby="faqs-title">
+        <div class="section-label"><span>03</span><div><p>QUESTIONS</p><h2 id="faqs-title">Severity vs priority, answered briefly.</h2></div></div>
+        <div class="faq-list">
+          <article><h3>What is the main difference between severity and priority?</h3><p>Severity describes how badly a system or user group is affected (technical impact and blast radius). Priority describes how urgently the team must fix it relative to other work (business timing and scheduling).</p></article>
+          <article><h3>Can an incident be high severity but low priority?</h3><p>Yes. If a legacy reporting service completely crashes on a weekend when nobody uses it until the end of the quarter, technical severity is high (the service is completely down) while immediate fix priority is low.</p></article>
+          <article><h3>Can an incident be low severity but high priority?</h3><p>Yes. A broken company logo, wrong pricing label, or typo on a launch-day signup page has minimal technical impact (low severity) but high business urgency (high priority) because it must be fixed before the announcement goes out.</p></article>
+          <article><h3>Who sets severity and who sets priority?</h3><p>Engineers, IT responders, or QA typically assess severity based on observable system impact. Product owners, service desk leads, or incident leads set priority based on customer commitments, deadlines, and team capacity.</p></article>
+          <article><h3>Do small IT teams need both severity and priority scales?</h3><p>Not always. During live outages, a single severity ladder (SEV-1 through SEV-4) is faster and causes less confusion. Separate priority (P1 through P4) becomes most useful when triaging backlogs, support queues, or multiple competing issues.</p></article>
+        </div>
+      </section>
+
+      <section class="related" aria-labelledby="related-title">
+        <div class="section-label"><span>04</span><div><p>KEEP GOING</p><h2 id="related-title">Related incident foundations and templates.</h2></div></div>
+        <div class="related-cards">
+          <a href="/incident-severity-levels/"><b>SEVERITY</b><span>Incident severity levels (SEV-0 to SEV-5)</span><p>Full definitions, 3 a.m. impact tests, and a copyable severity matrix.</p></a>
+          <a href="/incident-response-plan-template/"><b>THE PLAN</b><span>Incident response plan template</span><p>Decide roles, severity tests, escalation paths, and comms cadence before an outage.</p></a>
+          <a href="/what-is-an-incident/"><b>FOUNDATIONS</b><span>What is an IT incident?</span><p>Clear tests for separating an incident from an alert, event, or problem.</p></a>
+          <a href="/what-is-a-postmortem/"><b>REVIEW</b><span>What is a postmortem?</span><p>How blameless reviews turn high-severity incidents into systemic improvements.</p></a>
+          <a href="/rca-template/"><b>ANALYSIS</b><span>Root cause analysis template</span><p>Structured problem statement, timeline, 5 whys, and verified follow-ups.</p></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>SolveStack</span><p>Capture locally. Export deliberately. Reuse responsibly.</p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">Back to the application</a></nav></footer>
+  </body>
+</html>

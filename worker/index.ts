@@ -27,6 +27,10 @@ const markdownRoutes = new Set([
   "/postmortem-template/",
   "/network-outage-template/",
   "/backup-restore-failure-template/",
+  "/what-is-an-incident/",
+  "/incident-severity-levels/",
+  "/severity-vs-priority/",
+  "/what-is-a-postmortem/",
   "/privacy/",
   "/terms/",
 ]);

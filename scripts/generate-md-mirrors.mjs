@@ -115,6 +115,26 @@ const PAGES = [
     path: "/backup-restore-failure-template/",
   },
   {
+    source: "public/what-is-an-incident/index.html",
+    out: "what-is-an-incident.md",
+    path: "/what-is-an-incident/",
+  },
+  {
+    source: "public/incident-severity-levels/index.html",
+    out: "incident-severity-levels.md",
+    path: "/incident-severity-levels/",
+  },
+  {
+    source: "public/severity-vs-priority/index.html",
+    out: "severity-vs-priority.md",
+    path: "/severity-vs-priority/",
+  },
+  {
+    source: "public/what-is-a-postmortem/index.html",
+    out: "what-is-a-postmortem.md",
+    path: "/what-is-a-postmortem/",
+  },
+  {
     source: "public/privacy/index.html",
     out: "privacy.md",
     path: "/privacy/",

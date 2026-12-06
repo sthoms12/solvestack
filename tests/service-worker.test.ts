@@ -11,7 +11,7 @@ const activate = source.slice(
 );
 const fetchHandler = source.slice(source.indexOf('addEventListener("fetch"'));
 
-assert.match(source, /const CACHE = "solvestack-v14"/);
+assert.match(source, /const CACHE = "solvestack-v15"/);
 assert.match(install, /event\.waitUntil/);
 assert.match(install, /self\.skipWaiting\(\)/);
 // One missing precache file must not fail the whole install.
@@ -60,6 +60,10 @@ for (const url of [
   "/corrective-action-plan-template/template.css",
   "/incident-report-template/",
   "/incident-report-template/template.css",
+  "/what-is-an-incident/",
+  "/incident-severity-levels/",
+  "/severity-vs-priority/",
+  "/what-is-a-postmortem/",
   "/vpn-outage-template/",
   "/vpn-outage-template/template.css",
   "/sign-in-failure-template/",

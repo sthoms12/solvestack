@@ -380,6 +380,34 @@ const addedPages: Array<{
     descriptionPhrase: "backup and restore failure template",
     templateMarker: "BACKUP &amp; RESTORE FAILURE CHECKLIST",
   },
+  {
+    path: "what-is-an-incident/",
+    title: "What Is an IT Incident?",
+    heading: "What Is an IT Incident?",
+    descriptionPhrase: "What is an IT incident?",
+    templateMarker: "INCIDENT DECLARATION CHECKLIST",
+  },
+  {
+    path: "incident-severity-levels/",
+    title: "Incident Severity Levels (SEV-0 to SEV-5)",
+    heading: "Incident Severity Levels (SEV-0 to SEV-5)",
+    descriptionPhrase: "Incident severity levels explained",
+    templateMarker: "INCIDENT SEVERITY MATRIX",
+  },
+  {
+    path: "severity-vs-priority/",
+    title: "Severity vs Priority in Incident Management",
+    heading: "Severity vs Priority in Incident Management",
+    descriptionPhrase: "Severity vs priority in incident management",
+    templateMarker: "SEVERITY VS PRIORITY — QUICK TRIAGE CARD",
+  },
+  {
+    path: "what-is-a-postmortem/",
+    title: "What Is a Postmortem (Post-Incident Review)?",
+    heading: "What Is a Postmortem?",
+    descriptionPhrase: "What is a postmortem",
+    templateMarker: "POST-INCIDENT REVIEW (POSTMORTEM) CHECKLIST",
+  },
 ];
 for (const page of addedPages) {
   const html = await Bun.file(`public/${page.path}index.html`).text();
@@ -410,10 +438,20 @@ for (const page of addedPages) {
   const built = await Bun.file(`dist/${page.path}index.html`).text();
   assert.equal(built, html, page.path);
 }
+const irp = await Bun.file("public/incident-response-plan-template/index.html").text();
+assert.equal(irp.includes("INCIDENT RESPONSE PLAN — WORKED EXAMPLE"), true);
+assert.equal(irp.includes("# Incident Response Plan"), true);
+assert.equal(irp.includes('href="/incident-severity-levels/"'), true);
+assert.equal(irp.includes('href="/what-is-an-incident/"'), true);
+assert.equal(irp.includes('href="/severity-vs-priority/"'), true);
 const templatesHub = await Bun.file("public/templates/index.html").text();
 assert.equal(templatesHub.includes('href="/postmortem-template/"'), true);
 assert.equal(templatesHub.includes('href="/network-outage-template/"'), true);
 assert.equal(templatesHub.includes('href="/backup-restore-failure-template/"'), true);
+assert.equal(templatesHub.includes('href="/what-is-an-incident/"'), true);
+assert.equal(templatesHub.includes('href="/incident-severity-levels/"'), true);
+assert.equal(templatesHub.includes('href="/severity-vs-priority/"'), true);
+assert.equal(templatesHub.includes('href="/what-is-a-postmortem/"'), true);
 assert.equal(sitemap.includes(`<loc>${productionOrigin}templates/</loc>`), true);
 assert.equal(llms.includes(`${productionOrigin}templates/`), true);
 assert.equal(await Bun.file("dist/templates/index.html").text(), templatesHub);

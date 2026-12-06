@@ -95,7 +95,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
-      <nav aria-label="Template navigation"><a href="#plan">Plan</a><a href="#template">Template</a><a href="/rca-template/">RCA</a><a href="#faqs">FAQs</a><a class="launch" href="/">Open SolveStack</a></nav>
+      <nav aria-label="Template navigation"><a href="#plan">Plan</a><a href="#template">Template</a><a href="#worked-example">Worked Example</a><a href="/incident-severity-levels/">Severities</a><a href="#faqs">FAQs</a><a class="launch" href="/">Open SolveStack</a></nav>
     </header>
     <main>
       <section class="hero">
@@ -103,14 +103,14 @@
         <nav aria-label="Breadcrumb"><p class="overline"><a href="/">SOLVESTACK</a> / <a href="/templates/">TEMPLATES</a> / <span aria-current="page">INCIDENT RESPONSE PLAN TEMPLATE</span></p></nav>
         <p class="overline">DECIDE IN ADVANCE → RESPOND WITHOUT IMPROVISING</p>
         <h1>Incident Response <em>Plan</em> Template</h1>
-        <p class="intro">An incident response plan template is the structure for deciding, before anything breaks, who leads an incident, who communicates, how severity is set, and when to escalate. Copy the blank plan, or read the scenario walkthrough. The record of a single incident belongs on the <a href="/incident-report-template/">incident report template</a>. The analysis belongs on the <a href="/rca-template/">root cause analysis template</a>.</p>
-        <div class="hero-actions"><a class="primary" href="#template">Use the template</a><a class="secondary" href="#example">Read the walkthrough</a></div>
+        <p class="intro">An incident response plan template is the structure for deciding, before anything breaks, who leads an incident, who communicates, how <a href="/incident-severity-levels/">severity levels</a> are set, and when to escalate. Copy the blank plain-text or Markdown plan, inspect the filled-in worked example, or read the scenario walkthrough. Need the basics first? Start with <a href="/what-is-an-incident/">what is an IT incident</a>. The record of a single incident belongs on the <a href="/incident-report-template/">incident report template</a>, and the review belongs on the <a href="/postmortem-template/">blameless postmortem template</a> or <a href="/rca-template/">root cause analysis template</a>.</p>
+        <div class="hero-actions"><a class="primary" href="#template">Use the template</a><a class="secondary" href="#worked-example">See worked example</a></div>
         <aside><strong>Local-first boundary</strong><span>The text on this page stays in your browser until you copy it. SolveStack stores an investigation in IndexedDB. No account, no cloud database, no built-in AI.</span></aside>
       </section>
 
       <section class="template" id="plan" aria-labelledby="plan-title">
         <div class="section-label"><span>01</span><div><p>WHAT THE PLAN DECIDES</p><h2 id="plan-title">Decided in advance, not improvised mid-incident.</h2></div></div>
-        <p class="lede">An incident is the worst time to negotiate who is in charge. The plan settles the standing questions while everyone is calm: which role leads, how severity is declared, who writes the updates, and what happens when the first fix fails. Name a role for every line. A role survives a resignation; a person's phone number does not. The record of one incident goes on the <a href="/incident-report-template/">incident report template</a>. The tracked follow-up actions go on the <a href="/corrective-action-plan-template/">corrective action plan template</a>.</p>
+        <p class="lede">An incident is the worst time to negotiate who is in charge. The plan settles the standing questions while everyone is calm: which role leads, how <a href="/incident-severity-levels/">severity is declared</a> (and how it differs from <a href="/severity-vs-priority/">priority</a>), who writes the updates, and what happens when the first fix fails. Name a role for every line. A role survives a resignation; a person's phone number does not. The record of one incident goes on the <a href="/incident-report-template/">incident report template</a>. The tracked follow-up actions go on the <a href="/corrective-action-plan-template/">corrective action plan template</a>.</p>
         <div class="table-wrap">
           <table class="compare">
             <caption>Six parts. The plan is done when each one names a role, not a hope.</caption>
@@ -242,6 +242,135 @@ Scope (systems and services this plan covers):
    Plan changes this incident exposed:
    Actions tracked on the corrective action plan:</pre>
         </div>
+        <div class="copyblock">
+          <p>COPY-PASTE VERSION — MARKDOWN</p>
+          <pre># Incident Response Plan
+
+- **Plan owner (role):**
+- **Last reviewed:**
+- **Scope (systems and services covered):**
+
+## 1. Roles and responsibilities
+
+- **Incident lead (role):** declares severity, directs the response
+- **Communications (role):** writes and posts updates
+- **Scribe (role):** keeps the timeline and incident record
+- **Backup for each role:**
+- **Lead handoff rule (shift change or specialty boundary):**
+
+## 2. Severity levels
+
+- **SEV-1 (Critical):** test — response &amp; update cadence
+- **SEV-2 (Major):** test — response &amp; update cadence
+- **SEV-3 (Moderate):** test — response &amp; update cadence
+- **SEV-4 (Low):** test — response &amp; update cadence
+
+## 3. Escalation path
+
+- **First escalation (role or team) and trigger:**
+- **Second escalation and trigger:**
+- **Vendor incidents (support case route &amp; contract contact):**
+- **Who can declare the incident over:**
+
+## 4. Communication
+
+- **Status channel:**
+- **Audience for staff or customer notices:**
+- **Update cadence while SEV-1 or SEV-2 is open:**
+- **Update format:** what is broken — what is being done — when the next update lands.
+
+## 5. Response phases
+
+- [ ] **Detect** — how incidents are noticed and reported
+- [ ] **Declare** — severity set, roles filled, record opened
+- [ ] **Contain** — stop the impact spreading
+- [ ] **Resolve** — fix or work around the cause
+- [ ] **Recover** — confirm normal service before closing
+- [ ] **Review** — post-incident review scheduled
+
+## 6. Post-incident review
+
+- **Held within (days) of closing:**
+- **Records reviewed (incident report, RCA, postmortem):**
+- **Plan changes exposed:**
+- **Actions tracked on the corrective action plan:**</pre>
+        </div>
+        <div class="copyblock" id="worked-example">
+          <p>WORKED EXAMPLE — THE SAME PLAN, FILLED IN (FICTIONAL IT TEAM)</p>
+          <pre>INCIDENT RESPONSE PLAN — WORKED EXAMPLE
+Not a real incident or organization. The team, systems, and schedules
+are invented to show a completed IT incident response plan end to end.
+======================================================================
+Plan owner (role): Head of Infrastructure &amp; IT Operations
+Last reviewed: 2026-11-15
+Scope: Corporate SSO, VPN gateways, production web app, internal email,
+       and core database cluster.
+
+1. ROLES AND RESPONSIBILITIES
+   Incident lead (role): Primary Infrastructure On-Call
+     Backup: Secondary Infrastructure On-Call
+   Communications (role): IT Service Desk Lead
+     Backup: Customer Support Lead
+   Scribe (role): Secondary Infrastructure On-Call (or first joining engineer)
+     Backup: On-call service owner
+   How the lead role passes:
+     - Shift change: outgoing lead briefs incoming lead on active hypotheses,
+       last update time, and open vendor cases before handing off.
+     - Specialty boundary: identity/SSO faults pass to Identity Lead;
+       database faults pass to Database Lead.
+
+2. SEVERITY LEVELS
+   SEV-1 (Critical) — Core customer web app is down or unreachable with no
+     workaround, or confirmed security/data-loss event.
+     Response: Page primary + secondary on-call and IT Ops Lead immediately.
+     Updates every 15 minutes. Mandatory postmortem.
+   SEV-2 (Major) — Customer service degraded, VPN down for all remote staff,
+     or all staff locked out of internal SSO tools.
+     Response: Page primary on-call and Communications.
+     Updates every 30 minutes. Postmortem recommended.
+   SEV-3 (Moderate) — Non-critical feature broken or workaround available.
+     Response: Owning team responds during business hours. Update at close.
+   SEV-4 (Low) — Single-user fault or non-production issue.
+     Response: Standard service desk ticket; no paging.
+
+3. ESCALATION PATH
+   First escalation: Service Owner — triggered if root cause is still
+     unconfirmed 30 minutes after SEV-1/SEV-2 declaration.
+   Second escalation: Head of Infrastructure &amp; IT Operations — triggered if
+     SEV-1 exceeds 60 minutes or impacts multiple teams.
+   Vendor incidents: Open Priority 1 vendor ticket via vendor portal;
+     attach contract ID from the offline vendor contact sheet; keep internal
+     update cadence even while waiting on vendor replies.
+   Who can declare the incident over: Incident Lead, after recovery checks
+     hold clean for one full update cycle.
+
+4. COMMUNICATION
+   Status channel: #it-incidents (internal) and status.example.test (external)
+   Audience: All staff for internal tool outages; affected customers for
+     production web app incidents.
+   Update cadence: Every 15 minutes (SEV-1), every 30 minutes (SEV-2).
+   Update format:
+     [SEV-X] Status: Investigating / Mitigated / Resolved
+     What is affected: &lt;plain-language impact&gt;
+     What we are doing now: &lt;current containment or fix&gt;
+     Next update: &lt;exact UTC time&gt;
+
+5. RESPONSE PHASES
+   [x] Detect — monitoring alert or service desk report confirms fault
+   [x] Declare — severity set, lead/comms/scribe assigned, SolveStack record opened
+   [x] Contain — isolate blast radius (failover, rate limit, rollback, bypass)
+   [x] Resolve — deploy verified fix or durable workaround
+   [x] Recover — monitor error rate and synthetic checks for one full cycle
+   [x] Review — schedule blameless postmortem within 5 business days
+
+6. POST-INCIDENT REVIEW
+   Held within: 5 business days of closing any SEV-1 or SEV-2 incident.
+   Records read: Incident report, SolveStack timeline/RCA export, chat log.
+   Plan changes exposed: Any missing severity test, stale contact, or broken
+     escalation route becomes a tracked action item.
+   Actions tracked: Logged with owner, due date, and verification check on
+     the corrective action plan.</pre>
+        </div>
       </section>
 
       <section class="tool" id="tool" aria-labelledby="tool-title">
@@ -273,10 +402,13 @@ Scope (systems and services this plan covers):
       <section class="related" aria-labelledby="related-title">
         <div class="section-label"><span>04</span><div><p>KEEP GOING</p><h2 id="related-title">Before, during, and after.</h2></div></div>
         <div class="related-cards">
+          <a href="/incident-severity-levels/"><b>SEVERITIES</b><span>Incident severity levels (SEV-0 to SEV-5)</span><p>Plain-language 3 a.m. tests, response expectations, and update cadence for every tier.</p></a>
+          <a href="/severity-vs-priority/"><b>TRIAGE</b><span>Severity vs priority</span><p>Keep technical blast radius separate from fix urgency with a 2x2 triage matrix.</p></a>
+          <a href="/what-is-an-incident/"><b>FOUNDATIONS</b><span>What is an IT incident?</span><p>Clear criteria for when an alert or degradation becomes a declared incident.</p></a>
           <a href="/incident-report-template/"><b>DURING</b><span>IT incident report template</span><p>The record of one incident: summary, timeline, impact, root cause, and owners.</p></a>
+          <a href="/postmortem-template/"><b>REVIEW</b><span>Blameless postmortem template</span><p>Capture impact, detection gaps, contributing factors, and owned follow-ups.</p></a>
           <a href="/rca-template/"><b>AFTER</b><span>Root cause analysis template</span><p>The analysis the review is built on: problem statement, timeline, 5 whys, and the check that the fix held.</p></a>
           <a href="/corrective-action-plan-template/"><b>ACTIONS</b><span>Corrective action plan template</span><p>Owners, dates, and the effectiveness check for the changes the review assigns.</p></a>
-          <a href="/5-whys-template/"><b>THE CHAIN</b><span>5 whys template</span><p>The short cause chain for the review's analysis step, with evidence on each why.</p></a>
           <a href="/"><b>WORKSPACE</b><span>Run the response in SolveStack</span><p>Capture the incident locally as it happens, then convert it into the runbook your plan points to. No account, no cloud.</p></a>
         </div>
       </section>

@@ -1,0 +1,15 @@
+# Google Search Console Disavow File — solvestack-ai.app
+# Generated: 2026-12-04
+# Source: DataForSEO referring-domains audit (PBN / casino / disposable .shop spam blast)
+#
+# Protected allowlist (NEVER include in this file):
+#   - rootcausecasebook.com
+#   - kernelpanicpodcast.com
+#
+# Note: Seeded with the verified spam domains named in the 2026-12-04 teardown.
+# Run `node scripts/build-disavow.mjs <path/to/linking-domains-solvestack-ai_app.json> --out docs/seo/disavow-2026-12-04.txt`
+# to populate the remaining spam domains from the raw DataForSEO export, then review before uploading to GSC.
+
+domain:seocodeminty.site
+domain:seoninjalinkboost.site
+domain:seorankkeywordly.site

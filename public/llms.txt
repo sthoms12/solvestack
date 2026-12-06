@@ -24,6 +24,10 @@ SolveStack is a free, local-first IT troubleshooting workspace. It helps practit
 - https://solvestack-ai.app/postmortem-template/ — blameless postmortem and post-incident review template with worked IT example
 - https://solvestack-ai.app/network-outage-template/ — LAN, Wi-Fi, and WAN network outage troubleshooting template and checklist
 - https://solvestack-ai.app/backup-restore-failure-template/ — backup and restore failure troubleshooting template and checklist
+- https://solvestack-ai.app/what-is-an-incident/ — plain-language definition of an IT incident, event vs alert vs incident vs problem, and declaration checklist
+- https://solvestack-ai.app/incident-severity-levels/ — incident severity levels (SEV-0 to SEV-5) with 3 a.m. impact tests, cadence, and a copyable matrix
+- https://solvestack-ai.app/severity-vs-priority/ — difference between incident severity and priority (P1-P4) with a 2x2 triage matrix
+- https://solvestack-ai.app/what-is-a-postmortem/ — what a blameless postmortem (post-incident review) is, how it differs from RCA, and a review checklist
 - https://solvestack-ai.app/onenote-vs-solvestack/ - honest comparison of OneNote and SolveStack for IT troubleshooting notes, citing Microsoft support pages, with a sample SolveStack export
 - https://solvestack-ai.app/privacy/ — local-first privacy policy covering IndexedDB, OPFS, encrypted vaults, and cookieless Dataflare analytics
 - https://solvestack-ai.app/terms/ — terms of use, non-commercial as-is positioning, local backup and redaction responsibilities, and limitations of liability

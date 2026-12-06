@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101313" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="description" content="What is an IT incident? Plain-language definition, incident vs event vs problem vs alert, real-world examples, response phases, and a copy-paste declaration checklist." />
+    <link rel="canonical" href="https://solvestack-ai.app/what-is-an-incident/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SolveStack" />
+    <meta property="og:url" content="https://solvestack-ai.app/what-is-an-incident/" />
+    <meta property="og:title" content="What Is an IT Incident? Definition, Examples &amp; Response" />
+    <meta property="og:description" content="A plain-language definition of an IT incident, how it differs from an alert, event, or problem, and a checklist for deciding when to declare one." />
+    <meta property="og:image" content="https://solvestack-ai.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Is an IT Incident? Definition, Examples &amp; Response" />
+    <meta name="twitter:description" content="Plain-language IT incident definition, event vs alert vs incident vs problem, and a declaration checklist." />
+    <meta name="twitter:image" content="https://solvestack-ai.app/og-image.png" />
+    <link rel="stylesheet" href="/incident-response-plan-template/template.css" />
+    <title>What Is an IT Incident? Definition, Examples &amp; Lifecycle | SolveStack</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "What Is an IT Incident? Definition, Examples and Response Lifecycle",
+        "description": "A plain-language definition of an IT incident, how it differs from an event, alert, problem, or change, illustrative examples, and a declaration checklist.",
+        "url": "https://solvestack-ai.app/what-is-an-incident/",
+        "author": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "publisher": { "@type": "Organization", "name": "SolveStack", "url": "https://solvestack-ai.app/" },
+        "about": ["what is an incident", "incident definition", "IT incident", "incident vs problem", "incident management"]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the definition of an IT incident?",
+            "acceptedAnswer": { "@type": "Answer", "text": "An IT incident is an unplanned interruption to a service, a measurable drop in service quality, or a failure of a component that has not yet impacted users but threatens continuity. If normal operation stopped or degraded without a planned change, it is an incident." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between an incident and a problem?",
+            "acceptedAnswer": { "@type": "Answer", "text": "An incident is the live disruption itself — the checkout outage or VPN failure happening right now — and the goal is to restore service quickly. A problem is the underlying cause of one or more incidents, investigated to stop the disruption from repeating." }
+          },
+          {
+            "@type": "Question",
+            "name": "When should an alert become a declared incident?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Declare an incident when the disruption affects customers or internal staff, requires coordination across more than one person, needs status updates, or will take longer than a quick single-responder check to resolve. When in doubt, declare early and downgrade if the fault clears." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is planned maintenance considered an incident?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Planned maintenance with an approved window and expected impact is a change. It becomes an incident only if the maintenance overruns its window, breaks an unexpected system, or causes unplanned impact." }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after an incident is resolved?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Service recovery closes the live response, not the learning. Record the timeline and impact in an incident report, investigate the cause with a root cause analysis or blameless postmortem, and feed any missing guardrails back into your incident response plan." }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "SolveStack",
+            "item": "https://solvestack-ai.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Templates & Guides",
+            "item": "https://solvestack-ai.app/templates/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "What Is an IT Incident?",
+            "item": "https://solvestack-ai.app/what-is-an-incident/"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
+      <nav aria-label="Guide navigation"><a href="#definition">Definition</a><a href="#compare">Comparisons</a><a href="#checklist">Checklist</a><a href="/incident-severity-levels/">Severities</a><a class="launch" href="/">Open SolveStack</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="chapter">FIELD GUIDE / INCIDENT FOUNDATIONS</div>
+        <nav aria-label="Breadcrumb"><p class="overline"><a href="/">SOLVESTACK</a> / <a href="/templates/">TEMPLATES &amp; GUIDES</a> / <span aria-current="page">WHAT IS AN IT INCIDENT?</span></p></nav>
+        <p class="overline">DETECT → DECLARE → RESTORE → LEARN</p>
+        <h1>What Is an IT <em>Incident</em>?</h1>
+        <p class="intro">An IT incident is an unplanned interruption to a service, a measurable drop in service quality, or a failure in a redundant component that puts service continuity at risk. Knowing what counts as an incident — and what is just an alert, a bug, or a planned change — stops teams from arguing about labels while something is broken. Once declared, <a href="/incident-severity-levels/">severity levels</a> set the response pace and your <a href="/incident-response-plan-template/">incident response plan template</a> sets who leads.</p>
+        <div class="hero-actions"><a class="primary" href="#checklist">Declaration checklist</a><a class="secondary" href="/incident-response-plan-template/">Incident response plan</a></div>
+        <aside><strong>Local-first boundary</strong><span>Every guide and checklist on this site is plain text you can copy. SolveStack stores your live incident notes locally in IndexedDB with no account and no cloud service.</span></aside>
+      </section>
+
+      <section class="template" id="definition" aria-labelledby="def-title">
+        <div class="section-label"><span>01</span><div><p>THE DEFINITION</p><h2 id="def-title">Three tests that make something an incident.</h2></div></div>
+        <p class="lede">Most teams stall for fifteen minutes deciding whether a broken feature is "officially an incident." Replace debate with a plain-language test. If any one of the three conditions below is true, declare an incident and open a record using an <a href="/incident-report-template/">IT incident report template</a>.</p>
+        <div class="step-list">
+          <article><span class="number">TEST 01</span><div><h3>Unplanned service interruption</h3><p>A system customers or staff rely on stops working outside a scheduled maintenance window. Users cannot sign in, checkout fails, VPN tunnels drop, or email stops delivering.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>Staff across two offices cannot authenticate to internal apps because the primary identity provider certificate expired. Not a real incident.</span></div></article>
+          <article><span class="number">TEST 02</span><div><h3>Measurable degradation</h3><p>The service is technically up, but slow, incomplete, or failing for a slice of traffic. Waiting for a total outage delays containment while users are already feeling the fault.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>API latency climbs from normal response times to multi-second timeouts on one region, causing checkout retries to fail for affected customers. Not a real incident.</span></div></article>
+          <article><span class="number">TEST 03</span><div><h3>Loss of redundancy or imminent risk</h3><p>Nothing has broken for end users yet, but the safety net is gone. A failed database replica, a primary firewall running without its standby, or a disk nearing full capacity is an incident before the next fault turns it into an outage.</p><span class="example"><b>ILLUSTRATIVE EXAMPLE</b>The primary database node fails over cleanly to the standby, leaving production running on a single node with no automatic failover target. Not a real incident.</span></div></article>
+        </div>
+      </section>
+
+      <section class="template" id="compare" aria-labelledby="compare-title">
+        <div class="section-label"><span>02</span><div><p>RELATED TERMS</p><h2 id="compare-title">Event, alert, incident, problem, and change.</h2></div></div>
+        <p class="lede">Operations vocabulary blurs together when teams skip definitions. Keeping these five terms distinct makes handoffs cleaner and keeps your <a href="/what-is-a-postmortem/">postmortem</a> focused on the right scope.</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <caption>Five operational terms and what each one calls for.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Term</th>
+                <th scope="col">What it is</th>
+                <th scope="col">Primary goal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Event</th>
+                <td>Any observable state change in a system — a deploy, a login, a disk threshold crossed, or a container restart.</td>
+                <td>Log it for context; most events need no human action.</td>
+              </tr>
+              <tr>
+                <th scope="row">Alert</th>
+                <td>A notification triggered when an event or metric crosses a rule you set.</td>
+                <td>Triage quickly to confirm whether real impact exists.</td>
+              </tr>
+              <tr>
+                <th scope="row">Incident</th>
+                <td>An unplanned interruption, degradation, or loss of redundancy affecting service continuity.</td>
+                <td>Restore normal service fast and communicate clearly.</td>
+              </tr>
+              <tr>
+                <th scope="row">Problem</th>
+                <td>The underlying cause behind one or more incidents (often analyzed through <a href="/rca-template/">root cause analysis</a>).</td>
+                <td>Eliminate the cause so the incident does not recur.</td>
+              </tr>
+              <tr>
+                <th scope="row">Change</th>
+                <td>A planned modification to infrastructure, software, or configuration.</td>
+                <td>Roll out safely; becomes an incident only if it causes unplanned impact.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="copyblock" id="checklist">
+          <p>COPY-PASTE VERSION — INCIDENT DECLARATION CHECKLIST</p>
+          <pre>INCIDENT DECLARATION CHECKLIST
+==============================
+Declare an incident if ANY of the following is true:
+  [ ] A customer-facing or internal service is down outside planned maintenance.
+  [ ] A service is measurably degraded (errors, timeouts, or missing data).
+  [ ] Redundancy is lost and a second failure would cause an outage.
+  [ ] More than one responder or team is needed to coordinate the fix.
+  [ ] Stakeholders or customers need structured status updates.
+
+First 5 minutes after declaring:
+  1. Assign an Incident Lead (single decision-maker).
+  2. Set initial severity (SEV-0 through SEV-5) using your severity matrix.
+  3. Open one shared record (timeline, observations, decisions).
+  4. Post the first status update: what is broken, what is being done,
+     and when the next update lands.
+  5. Contain impact first; investigate deep root cause after recovery.</pre>
+        </div>
+      </section>
+
+      <section class="faq" id="faqs" aria-labelledby="faqs-title">
+        <div class="section-label"><span>03</span><div><p>QUESTIONS</p><h2 id="faqs-title">Defining an incident, answered briefly.</h2></div></div>
+        <div class="faq-list">
+          <article><h3>What is the definition of an IT incident?</h3><p>An IT incident is an unplanned interruption to a service, a measurable drop in service quality, or a failure of a component that has not yet impacted users but threatens continuity. If normal operation stopped or degraded without a planned change, it is an incident.</p></article>
+          <article><h3>What is the difference between an incident and a problem?</h3><p>An incident is the live disruption itself — the checkout outage or VPN failure happening right now — and the goal is to restore service quickly. A problem is the underlying cause of one or more incidents, investigated to stop the disruption from repeating.</p></article>
+          <article><h3>When should an alert become a declared incident?</h3><p>Declare an incident when the disruption affects customers or internal staff, requires coordination across more than one person, needs status updates, or will take longer than a quick single-responder check to resolve. When in doubt, declare early and downgrade if the fault clears.</p></article>
+          <article><h3>Is planned maintenance considered an incident?</h3><p>No. Planned maintenance with an approved window and expected impact is a change. It becomes an incident only if the maintenance overruns its window, breaks an unexpected system, or causes unplanned impact.</p></article>
+          <article><h3>What happens after an incident is resolved?</h3><p>Service recovery closes the live response, not the learning. Record the timeline and impact in an incident report, investigate the cause with a root cause analysis or blameless postmortem, and feed any missing guardrails back into your incident response plan.</p></article>
+        </div>
+      </section>
+
+      <section class="related" aria-labelledby="related-title">
+        <div class="section-label"><span>04</span><div><p>KEEP GOING</p><h2 id="related-title">Next in the incident foundations guide.</h2></div></div>
+        <div class="related-cards">
+          <a href="/incident-severity-levels/"><b>CLASSIFY</b><span>Incident severity levels (SEV-0 to SEV-5)</span><p>Plain-language tests, response expectations, and update cadence for every severity tier.</p></a>
+          <a href="/severity-vs-priority/"><b>TRIAGE</b><span>Severity vs priority</span><p>How blast radius differs from fix urgency — and a matrix for handling mismatches.</p></a>
+          <a href="/incident-response-plan-template/"><b>THE PLAN</b><span>Incident response plan template</span><p>Decide roles, severity levels, escalation paths, and communication cadence in advance.</p></a>
+          <a href="/what-is-a-postmortem/"><b>REVIEW</b><span>What is a postmortem?</span><p>How blameless post-incident reviews turn resolved outages into lasting fixes.</p></a>
+          <a href="/rca-template/"><b>ANALYSIS</b><span>Root cause analysis template</span><p>Problem statement, timeline, 5 whys, contributing factors, and verified actions.</p></a>
+        </div>
+      </section>
+    </main>
+    <footer><span>SolveStack</span><p>Capture locally. Export deliberately. Reuse responsibly.</p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/">Back to the application</a></nav></footer>
+  </body>
+</html>

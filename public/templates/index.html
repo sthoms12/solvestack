@@ -68,7 +68,7 @@
   <body>
     <header class="site-header">
       <a class="brand" href="/"><span>S</span><strong>SolveStack</strong></a>
-      <nav aria-label="Template navigation"><a href="#incident-checklists">Incident checklists</a><a href="#rca-methods">RCA &amp; postmortems</a><a href="/use-your-data/">Use your data</a><a class="launch" href="/">Open SolveStack</a></nav>
+      <nav aria-label="Template navigation"><a href="#incident-checklists">Incident checklists</a><a href="#rca-methods">RCA &amp; postmortems</a><a href="#incident-foundations">Foundations</a><a href="/use-your-data/">Use your data</a><a class="launch" href="/">Open SolveStack</a></nav>
     </header>
     <main>
       <section class="hero">
@@ -97,19 +97,29 @@
       <section class="related" id="rca-methods" aria-labelledby="rca-title">
         <div class="section-label"><span>02</span><div><p>POST-INCIDENT &amp; RCA METHODS</p><h2 id="rca-title">Turn resolved incidents into durable fixes.</h2></div></div>
         <div class="related-cards">
+          <a href="/incident-response-plan-template/"><b>PREPAREDNESS</b><span>Incident response plan template</span><p>Roles, severity tiers, escalation paths, communication cadence, and a filled-in worked example.</p></a>
           <a href="/rca-template/"><b>METHOD</b><span>Root cause analysis template</span><p>Problem statement, timeline, 5 Whys, contributing factors, and verified corrective actions.</p></a>
           <a href="/postmortem-template/"><b>POSTMORTEM</b><span>Blameless postmortem template</span><p>Customer impact, detection gap, timeline, contributing factors, and owner-assigned follow-ups.</p></a>
           <a href="/5-whys-template/"><b>METHOD</b><span>5 Whys template</span><p>Structured causal chain with evidence checks and guidance on when to escalate to full RCA.</p></a>
           <a href="/fishbone-diagram-template/"><b>METHOD</b><span>Fishbone diagram template (Ishikawa)</span><p>Structured cause-and-effect template plus downloadable CSV for team workshops.</p></a>
           <a href="/incident-report-template/"><b>REPORTING</b><span>IT incident report template</span><p>Executive summary, impact, timeline, root cause, corrective actions, and owners.</p></a>
           <a href="/corrective-action-plan-template/"><b>FOLLOW-UP</b><span>Corrective action plan template</span><p>Turn RCA findings into tracked preventive actions with owners, due dates, and verification.</p></a>
-          <a href="/incident-response-plan-template/"><b>PREPAREDNESS</b><span>Incident response plan template</span><p>Roles, severity tiers, escalation paths, communication cadence, and recovery checkpoints.</p></a>
           <a href="/root-cause-analysis-tools/"><b>GUIDE</b><span>Root cause analysis tools</span><p>Compare 5 Whys, Fishbone diagrams, fault trees, and structured RCA notebooks.</p></a>
         </div>
       </section>
 
+      <section class="related" id="incident-foundations" aria-labelledby="foundations-title">
+        <div class="section-label"><span>03</span><div><p>INCIDENT FOUNDATIONS &amp; GUIDES</p><h2 id="foundations-title">Shared vocabulary for calm incident response.</h2></div></div>
+        <div class="related-cards">
+          <a href="/what-is-an-incident/"><b>DEFINITION</b><span>What is an IT incident?</span><p>Plain-language tests separating an incident from an event, alert, problem, or planned change.</p></a>
+          <a href="/incident-severity-levels/"><b>SEVERITY</b><span>Incident severity levels (SEV-0 to SEV-5)</span><p>3 a.m. impact tests, response expectations, update cadence, and a copyable severity matrix.</p></a>
+          <a href="/severity-vs-priority/"><b>TRIAGE</b><span>Severity vs priority</span><p>How technical blast radius differs from business urgency, with a 2x2 triage matrix.</p></a>
+          <a href="/what-is-a-postmortem/"><b>REVIEW</b><span>What is a postmortem?</span><p>Blameless post-incident review principles, postmortem vs RCA, and a meeting checklist.</p></a>
+        </div>
+      </section>
+
       <section class="faq" id="faqs" aria-labelledby="faqs-title">
-        <div class="section-label"><span>03</span><div><p>QUESTIONS</p><h2 id="faqs-title">Using the template library.</h2></div></div>
+        <div class="section-label"><span>04</span><div><p>QUESTIONS</p><h2 id="faqs-title">Using the template library.</h2></div></div>
         <div class="faq-list">
           <article><h3>Are all SolveStack templates free to copy?</h3><p>Yes. Every template includes a plain-text copy-paste version you can use in any ticket, wiki, or editor, or you can run the investigation locally in SolveStack with no account.</p></article>
           <article><h3>Which template should I pick during a live IT outage?</h3><p>Start with the incident-specific checklist (VPN, DNS, network, sign-in, expired certificate, disk full, email delivery, or backup restore) to isolate the fault quickly, then move to the RCA or blameless postmortem template after service is restored.</p></article>
