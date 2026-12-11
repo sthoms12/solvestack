@@ -52,25 +52,20 @@ assert.match(
   /Strict-Transport-Security: max-age=31536000; includeSubDomains/,
 );
 assert.equal(policyLine.length <= 2000, true, "Workers _headers lines are limited to 2000 characters");
-// The document policy must allow every external origin index.html actually
-// loads. The Dataflare analytics script was added to index.html without a
-// matching CSP entry, so the browser silently blocked it (audit run 1).
+// Analytics is same-origin (/_a/s.js). script-src and connect-src 'self'
+// allow the script and its beacons. A workers.dev host must not return.
 const indexHtml = await Bun.file("index.html").text();
 assert.equal(
-  indexHtml.includes("https://glass-portfolio.sthoms105.workers.dev/s.js"),
+  indexHtml.includes('src="/_a/s.js"'),
   true,
-  "index.html should load the Dataflare analytics script",
+  "index.html should load the same-origin analytics script",
 );
-assert.equal(
-  directives.get("script-src")?.includes("https://glass-portfolio.sthoms105.workers.dev"),
-  true,
-  "script-src must allow the Dataflare origin index.html loads",
-);
-assert.equal(
-  directives.get("connect-src")?.includes("https://glass-portfolio.sthoms105.workers.dev"),
-  true,
-  "connect-src must allow Dataflare ingest beacons",
-);
+assert.equal(indexHtml.includes('data-project="solvestack"'), true);
+assert.equal(indexHtml.includes('data-persistence="cookieless"'), true);
+assert.deepEqual(forbiddenHits(indexHtml), []);
+assert.deepEqual(forbiddenHits(headers), []);
+assert.deepEqual(forbiddenHits(directives.get("script-src") ?? ""), []);
+assert.deepEqual(forbiddenHits(directives.get("connect-src") ?? ""), []);
 const workerPolicy =
   headers
     .split("\n")
@@ -101,6 +96,9 @@ assert.equal(source.includes('href="/terms/"'), true);
 assert.deepEqual(forbiddenHits("local troubleshooting notes"), []);
 assert.deepEqual(forbiddenHits("https://zo" + "computer.io/script.js").length > 0, true);
 assert.deepEqual(forbiddenHits("zo" + "wa.js").length > 0, true);
+assert.equal(forbiddenHits("https://example." + "workers.dev/s.js").length > 0, true);
+assert.equal(forbiddenHits("glass-" + "portfolio.example").length > 0, true);
+assert.deepEqual(forbiddenHits("glass-" + "portfolio"), []);
 
 async function* files(dir: string): AsyncGenerator<string> {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
