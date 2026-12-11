@@ -10,6 +10,7 @@
     // Exact `/path/` entries are redundant with `/path/*` under current
     // wrangler validation and fail Workers Builds deploy.
     "run_worker_first": [
+      "/_a/*",
       "/key.php",
       "/",
       "/incident-report-template/*",
@@ -40,6 +41,14 @@
       "/terms/*"
     ]
   },
+  // Same-origin /_a/* is proxied by worker/index.ts. The public hostname
+  // stays out of this file; only the service binding name is declared.
+  "services": [
+    {
+      "binding": "ANALYTICS",
+      "service": "glass-portfolio"
+    }
+  ],
   "observability": {
     "enabled": true
   }

@@ -1,4 +1,4 @@
-const CACHE = "solvestack-v15";
+const CACHE = "solvestack-v16";
 
 // Every page and static file precached on install, so the whole site works
 // offline on a first visit — not only after a page was visited once.
@@ -65,7 +65,12 @@ const PRECACHE_ASSETS =
 
 function shouldCache(request, response) {
   if (request.method !== "GET" || !response.ok) return false;
-  return new URL(request.url).origin === self.location.origin;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return false;
+  // /_a is a same-origin proxy. Leave it on the network so the offline
+  // cache never stores the analytics script or its responses.
+  if (url.pathname.startsWith("/_a/")) return false;
+  return true;
 }
 
 self.addEventListener("install", (event) => {

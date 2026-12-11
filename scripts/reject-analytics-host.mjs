@@ -2,10 +2,14 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// Split so the source tree does not contain the blocked hostnames.
-const needles = ["zo" + "computer.io", "zo" + "wa"].map((needle) =>
-  needle.toLowerCase(),
-);
+// Split so this file does not contain the blocked hostnames. The bare
+// analytics service name stays allowed in wrangler config.
+const needles = [
+  "zo" + "computer.io",
+  "zo" + "wa",
+  "." + "workers.dev",
+  "glass-" + "portfolio.",
+].map((needle) => needle.toLowerCase());
 
 export function forbiddenHits(text) {
   const lower = text.toLowerCase();

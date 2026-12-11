@@ -1,5 +1,74 @@
 interface Env {
   ASSETS: Fetcher;
+  ANALYTICS?: Fetcher;
+  ANALYTICS_ORIGIN?: string;
+}
+
+const ANALYTICS_GET_PATHS = new Set(["/s.js", "/replay.js"]);
+const ANALYTICS_POST_PATHS = new Set(["/e", "/f", "/r"]);
+
+async function proxyAnalytics(
+  request: Request,
+  env: Env,
+  url: URL,
+): Promise<Response> {
+  const upstreamPath = url.pathname.slice("/_a".length);
+  const method = request.method.toUpperCase();
+  const allowed =
+    ((method === "GET" || method === "HEAD") &&
+      ANALYTICS_GET_PATHS.has(upstreamPath)) ||
+    ((method === "POST" || method === "OPTIONS") &&
+      ANALYTICS_POST_PATHS.has(upstreamPath));
+  if (!allowed) return new Response("Not found", { status: 404 });
+
+  const forwardHeaders = new Headers(request.headers);
+  forwardHeaders.delete("host");
+  const clientIp = request.headers.get("cf-connecting-ip");
+  if (clientIp && !forwardHeaders.has("x-forwarded-for")) {
+    forwardHeaders.set("x-forwarded-for", clientIp);
+  }
+
+  const init: RequestInit & { duplex?: "half" } = {
+    method,
+    headers: forwardHeaders,
+    redirect: "manual",
+  };
+  if (method !== "GET" && method !== "HEAD") {
+    init.body = request.body;
+    init.duplex = "half";
+  }
+
+  let upstreamResponse: Response;
+  if (env.ANALYTICS) {
+    const upstreamUrl = new URL(
+      `${upstreamPath}${url.search}`,
+      "https://analytics.internal",
+    );
+    upstreamResponse = await env.ANALYTICS.fetch(
+      new Request(upstreamUrl.toString(), init),
+    );
+  } else if (env.ANALYTICS_ORIGIN) {
+    const origin = env.ANALYTICS_ORIGIN.replace(/\/+$/, "");
+    const upstreamUrl = new URL(`${upstreamPath}${url.search}`, `${origin}/`);
+    upstreamResponse = await fetch(upstreamUrl.toString(), init);
+  } else {
+    return new Response("Analytics proxy unavailable", {
+      status: 503,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-store",
+      },
+    });
+  }
+
+  const headers = new Headers(upstreamResponse.headers);
+  headers.delete("access-control-allow-origin");
+  headers.delete("set-cookie");
+  return new Response(upstreamResponse.body, {
+    status: upstreamResponse.status,
+    statusText: upstreamResponse.statusText,
+    headers,
+  });
 }
 
 // Routes that serve Markdown mirrors: homepage + template pages.
@@ -63,6 +132,9 @@ function withDiscoveryHeaders(response: Response, canonicalUrl: string) {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/_a/")) {
+      return proxyAnalytics(request, env, url);
+    }
     if (url.pathname === "/key.php") {
       const notFound = await env.ASSETS.fetch(new URL("/404", url));
       return new Response(notFound.body, {
