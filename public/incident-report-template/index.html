@@ -247,6 +247,21 @@ Status: open | cause not confirmed | actions open | closed
    Action owners (roles):
    Unassigned (write the line, do not leave it blank):</pre>
         </div>
+        <div class="log-vs-report" id="log-vs-report">
+          <h3>Incident log vs incident report</h3>
+          <p class="lede">Teams often search for an <strong>IT incident log template</strong> when they need a running register of events, and an <strong>IT incident report template</strong> when they need the full write-up of one event. The two records serve different moments: the log tracks many incidents over time with one line each, while the report captures the summary, timeline, impact, root cause, and corrective actions for a single incident.</p>
+          <div class="table-wrap">
+            <table class="compare">
+              <caption>When to use an incident log versus an incident report.</caption>
+              <thead><tr><th>Record</th><th>Scope</th><th>Typical fields</th><th>When it is written</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Incident log</strong></td><td>Many incidents across a week, month, or quarter</td><td>ID, date and time, severity, affected system, short summary, owner role, status, link to report</td><td>Continuously, as each incident opens and closes</td></tr>
+                <tr><td><strong>Incident report</strong></td><td>One incident in full detail</td><td>Summary, timestamped timeline, impact, root cause, corrective actions, owner roles</td><td>During the incident, then finalized once impact stops</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="lede">Keep the log lightweight so on-call teams actually update it, and link each log row to its incident report for anything that caused real impact or needs follow-up. For recurring patterns across the log, compare methods on the <a href="/root-cause-analysis-tools/">root cause analysis tools</a> page.</p>
+        </div>
       </section>
 
       <section class="tool" id="tool" aria-labelledby="tool-title">
