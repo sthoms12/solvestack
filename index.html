@@ -58,6 +58,9 @@
             "@id": "https://solvestack-ai.app/#organization",
             "name": "SolveStack",
             "url": "https://solvestack-ai.app/",
+            "email": "hello@solvestack-ai.app",
+            "description": "Free, local-first IT troubleshooting notebook and runbook workspace for documenting incidents, root cause analysis, and portable knowledge exports.",
+            "disambiguatingDescription": "Independent local-first IT troubleshooting workspace at solvestack-ai.app; distinct from other software or consulting brands named SolveStack.",
             "logo": {
               "@type": "ImageObject",
               "url": "https://solvestack-ai.app/icon.svg"
@@ -146,12 +149,13 @@
           <li>Incident foundations: <a href="/what-is-an-incident/">what is an IT incident</a>, <a href="/incident-severity-levels/">incident severity levels (SEV-0 to SEV-5)</a>, <a href="/severity-vs-priority/">severity vs priority</a>, and <a href="/what-is-a-postmortem/">what is a postmortem</a>.</li>
           <li>Incident checklists for common failures: <a href="/vpn-outage-template/">VPN outage</a>, <a href="/network-outage-template/">network outage</a>, <a href="/sign-in-failure-template/">sign-in failure</a>, <a href="/expired-certificate-template/">expired certificate</a>, <a href="/dns-failure-template/">DNS failure</a>, <a href="/disk-full-template/">disk full</a>, <a href="/email-delivery-template/">email delivery</a>, and <a href="/backup-restore-failure-template/">backup &amp; restore failure</a>.</li>
           <li><a href="/use-your-data/">Use your troubleshooting data</a> — how to turn exported investigations into searchable knowledge, runbooks, and durable archives.</li>
+          <li><a href="/agent-adapter/">Agent adapter protocol</a> — bring-your-own redaction-first agent pack workflow for exported investigations.</li>
         </ul>
         <h2>Questions about SolveStack</h2>
         <h3>Where does SolveStack store troubleshooting data?</h3><p>SolveStack stores core investigation data in IndexedDB in the current browser profile. It has no account and no cloud database. Creating an investigation asks for a backup file or, in Chrome and Edge on desktop, a folder for an encrypted vault. Clearing site data can still remove the browser copy.</p>
         <h3>What can SolveStack export?</h3><p>Export Markdown, standalone HTML, JSON, complete backups, or ZIP knowledge packages that keep the record and supporting evidence together.</p>
         <h3>Does SolveStack use AI?</h3><p>No. SolveStack does not include an AI service. You can review an export in an organization-approved tool after removing credentials, personal data, and confidential evidence.</p>
-        <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · Contact: <a href="mailto:hello@solvestack-ai.app">hello@solvestack-ai.app</a></p>
+        <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · Contact: <!--email_off--><a href="mailto:hello@solvestack-ai.app">hello@solvestack-ai.app</a><!--/email_off--></p>
       </main>
     </div>
     <script type="module" src="/src/main.ts"></script>
