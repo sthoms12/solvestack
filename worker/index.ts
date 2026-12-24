@@ -5,7 +5,7 @@ interface Env {
 }
 
 const ANALYTICS_GET_PATHS = new Set(["/s.js", "/replay.js"]);
-const ANALYTICS_POST_PATHS = new Set(["/e", "/f", "/r"]);
+const ANALYTICS_POST_PATHS = new Set(["/e", "/f"]);
 
 async function proxyAnalytics(
   request: Request,

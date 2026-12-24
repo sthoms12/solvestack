@@ -59,7 +59,7 @@ test("POST ingest paths keep the project payload and the query string", async ()
     return new Response("ok", { status: 204 });
   });
 
-  for (const path of ["/e", "/f", "/r"]) {
+  for (const path of ["/e", "/f"]) {
     const response = await worker.fetch(
       new Request(`https://solvestack-ai.app/_a${path}?project=solvestack`, {
         method: "POST",
@@ -76,7 +76,6 @@ test("POST ingest paths keep the project payload and the query string", async ()
     [
       "https://analytics.internal/e?project=solvestack",
       "https://analytics.internal/f?project=solvestack",
-      "https://analytics.internal/r?project=solvestack",
     ],
   );
   assert.deepEqual(
@@ -84,12 +83,11 @@ test("POST ingest paths keep the project payload and the query string", async ()
     [
       '{"project":"solvestack","path":"/e"}',
       '{"project":"solvestack","path":"/f"}',
-      '{"project":"solvestack","path":"/r"}',
     ],
   );
   assert.deepEqual(
     seen.map((entry) => entry.forwardedFor),
-    ["203.0.113.8", "203.0.113.8", "203.0.113.8"],
+    ["203.0.113.8", "203.0.113.8"],
   );
 });
 
@@ -108,9 +106,22 @@ test("unknown /_a paths and methods never reach the binding", async () => {
     new Request("https://solvestack-ai.app/_a/s.js", { method: "POST", body: "x" }),
     env,
   );
+  const replayPost = await worker.fetch(
+    new Request("https://solvestack-ai.app/_a/r?project=solvestack", {
+      method: "POST",
+      body: "{}",
+    }),
+    env,
+  );
+  const replayOptions = await worker.fetch(
+    new Request("https://solvestack-ai.app/_a/r", { method: "OPTIONS" }),
+    env,
+  );
 
   assert.equal(missing.status, 404);
   assert.equal(postedScript.status, 404);
+  assert.equal(replayPost.status, 404);
+  assert.equal(replayOptions.status, 404);
   assert.equal(called, false);
 });
 
@@ -159,4 +170,6 @@ test("wrangler declares the analytics binding and runs the worker for /_a", asyn
   assert.match(wrangler, /"binding": "ANALYTICS"/);
   assert.match(wrangler, /"service": "glass-portfolio"/);
   assert.match(wrangler, /"\/_a\/\*"/);
+  assert.match(wrangler, /"workers_dev": false/);
+  assert.match(wrangler, /"preview_urls": false/);
 });

@@ -141,7 +141,7 @@ assert.equal(website?.name, "SolveStack");
 assert.equal(website?.url, productionOrigin);
 const knownProfiles = new Set([
   "https://www.linkedin.com/in/steve-thoms-81381990",
-  "https://x.com/thomstech12",
+  "https://example.com",
 ]);
 for (const node of jsonLd["@graph"]) {
   const sameAs = node.sameAs;
